@@ -14,49 +14,51 @@ export default async (): Promise<Partial<ConfigHooks>> => ({
   resolveUserConfig,
 });
 
-const userConfigType = z.object({
-  zkit: z
-    .object({
-      compilerVersion: z.string().optional(),
-      circuitsDir: z.string().optional(),
-      compilationSettings: z
-        .object({
-          artifactsDir: z.string().optional(),
+const userConfigType = z
+  .object({
+    zkit: z
+      .object({
+        compilerVersion: z.string().optional(),
+        circuitsDir: z.string().optional(),
+        compilationSettings: z
+          .object({
+            artifactsDir: z.string().optional(),
 
-          onlyFiles: z.array(z.string().refine((p) => !isAbsolute(p), "Expected a relative path")).optional(),
-          skipFiles: z.array(z.string().refine((p) => !isAbsolute(p), "Expected a relative path")).optional(),
+            onlyFiles: z.array(z.string().refine((p) => !isAbsolute(p), "Expected a relative path")).optional(),
+            skipFiles: z.array(z.string().refine((p) => !isAbsolute(p), "Expected a relative path")).optional(),
 
-          c: z.boolean().optional(),
-          json: z.boolean().optional(),
-          optimization: z.string().optional(),
-        })
-        .optional(),
-      setupSettings: z
-        .object({
-          contributionSettings: z
-            .object({
-              provingSystem: z.array(z.string().optional()).optional() || z.string().optional(),
-              contributions: z.number().optional(),
-            })
-            .optional(),
-          ptauDir: z.string().optional(),
-          ptauDownload: z.boolean().optional(),
-          onlyFiles: z.array(z.string().refine((p) => !isAbsolute(p), "Expected a relative path")).optional(),
-          skipFiles: z.array(z.string().refine((p) => !isAbsolute(p), "Expected a relative path")).optional(),
-        })
-        .optional(),
-      verifiersSettings: z
-        .object({
-          verifiersDir: z.string().optional(),
-          verifiersType: z.string().optional(),
-        })
-        .optional(),
-      typesDir: z.string().optional(),
-      typesWitnessLimit: z.number().optional(),
-      quiet: z.boolean().optional(),
-    })
-    .optional(),
-}).optional();
+            c: z.boolean().optional(),
+            json: z.boolean().optional(),
+            optimization: z.string().optional(),
+          })
+          .optional(),
+        setupSettings: z
+          .object({
+            contributionSettings: z
+              .object({
+                provingSystem: z.array(z.string().optional()).optional() || z.string().optional(),
+                contributions: z.number().optional(),
+              })
+              .optional(),
+            ptauDir: z.string().optional(),
+            ptauDownload: z.boolean().optional(),
+            onlyFiles: z.array(z.string().refine((p) => !isAbsolute(p), "Expected a relative path")).optional(),
+            skipFiles: z.array(z.string().refine((p) => !isAbsolute(p), "Expected a relative path")).optional(),
+          })
+          .optional(),
+        verifiersSettings: z
+          .object({
+            verifiersDir: z.string().optional(),
+            verifiersType: z.string().optional(),
+          })
+          .optional(),
+        typesDir: z.string().optional(),
+        typesWitnessLimit: z.number().optional(),
+        quiet: z.boolean().optional(),
+      })
+      .optional(),
+  })
+  .optional();
 
 export async function validateUserConfig(userConfig: HardhatUserConfig): Promise<HardhatUserConfigValidationError[]> {
   return validateUserConfigZodType(userConfig, userConfigType);

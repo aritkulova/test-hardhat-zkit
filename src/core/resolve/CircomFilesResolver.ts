@@ -158,7 +158,8 @@ export class CircomFilesResolver {
       console.log(error);
 
       if (
-        HardhatError.isHardhatError(error) // HardhatError.ERRORS.RESOLVER.FILE_NOT_FOUND || ERRORS.RESOLVER.LIBRARY_FILE_NOT_FOUND
+        HardhatError.isHardhatError(error)
+        // HardhatError.ERRORS.RESOLVER.FILE_NOT_FOUND || ERRORS.RESOLVER.LIBRARY_FILE_NOT_FOUND
       ) {
         throw new Error("todo");
         // throw new HardhatError(
