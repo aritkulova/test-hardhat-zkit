@@ -130,7 +130,7 @@ export function filterCircuitFiles<T>(
  *
  * Throws is the file doesn't exist, it's not inside the project, or belongs
  * to a library.
- * @dev Source: hh 2 todo
+ * @dev Source: hardhat version 2. todo
  */
 export async function localPathToSourceName(projectRoot: string, localFileAbsolutePath: string): Promise<string> {
   const relativePath = path.relative(projectRoot, localFileAbsolutePath);

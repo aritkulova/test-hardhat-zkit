@@ -1,6 +1,6 @@
 /* eslint-disable no-console */
 import chalk from "chalk";
-import { capitalize } from "lodash";
+import { capitalize } from "lodash-es";
 
 import { pluralize } from "@nomicfoundation/hardhat-utils/string";
 

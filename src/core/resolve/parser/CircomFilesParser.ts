@@ -4,7 +4,7 @@ import {
   getCircomParser,
   ParserError,
   ParseTreeVisitor,
-} from "@distributedlab/circom-parser";
+} from "@tawny0wl/test-circom-parser";
 import { ResolvedFileData } from "../../../types/core/dependencies/circom-files-resolver.js";
 import { CircomFilesVisitor } from "./CircomFilesVisitor.js";
 import { Reporter } from "../../../reporter/ReporterFacade.js";
@@ -25,7 +25,7 @@ import { CircomTemplateInputsVisitor } from "./CircomTemplateInputsVisitor.js";
  * operations, ensuring that parsed data can be quickly retrieved without the
  * need for re-parsing the same file content.
  *
- * This class uses the {@link https://www.npmjs.com/package/@distributedlab/circom-parser | Circom parser}
+ * This class uses the {@link https://www.npmjs.com/package/@tawny0wl/test-circom-parser | Circom parser}
  * package to facilitate the parsing process.
  */
 export class CircomFilesParser {
@@ -36,7 +36,7 @@ export class CircomFilesParser {
    *
    * This method attempts to retrieve the parsed data from a cache using the
    * provided absolute path and content hash. If the data is not found in
-   * the cache, it uses a {@link https://www.npmjs.com/package/@distributedlab/circom-parser | Circom parser} to analyze the file content and
+   * the cache, it uses a {@link https://www.npmjs.com/package/@tawny0wl/test-circom-parser | Circom parser} to analyze the file content and
    * gather information about its structure and components.
    *
    * @param fileContent The content of the Circom file as a string
@@ -85,7 +85,7 @@ export class CircomFilesParser {
   /**
    * Parses the input parameters of a specified Circom template from the given file.
    *
-   * This method initializes a {@link https://www.npmjs.com/package/@distributedlab/circom-parser | Circom parser} for the specified file, then utilizes
+   * This method initializes a {@link https://www.npmjs.com/package/@tawny0wl/test-circom-parser | Circom parser} for the specified file, then utilizes
    * a visitor to extract information about the template inputs. It checks for any
    * parsing errors and throws a `ParserError` if any issues are encountered.
    * The structured input data associated with the specified template is then returned.

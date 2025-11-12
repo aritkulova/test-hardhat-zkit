@@ -1,20 +1,20 @@
 import fs from "fs";
 import { expect } from "chai";
 
-import { getCircomParser, VariableContext, ParseTreeVisitor } from "@distributedlab/circom-parser";
+import { getCircomParser, VariableContext, ParseTreeVisitor } from "@tawny0wl/test-circom-parser";
 
 import { useEnvironment } from "../../../helpers.js";
-import { CircomFilesParser } from "src/core/resolve/parser/CircomFilesParser.js";
-import { getNormalizedFullPath } from "src/utils/path-utils.js";
-import { CIRCUITS_COMPILE_CACHE_FILENAME } from "src/constants.js";
-import { TASK_CIRCUITS_COMPILE, ZKIT_SCOPE_NAME } from "src/task-names.js";
-import { ResolvedFileData } from "src/types/core/dependencies/circom-files-resolver.js";
-import { CircomFilesVisitor } from "src/core/resolve/parser/CircomFilesVisitor.js";
-import { CircomTemplateInputsVisitor } from "src/core/resolve/parser/CircomTemplateInputsVisitor.js";
-import { CircomResolvedFile } from "src/core/resolve/CircomFilesResolver.js";
-import { BaseCacheType } from "src/types/cache/base-cache.js";
-import { createReporter } from "src/reporter/ReporterFacade.js";
-import { createCircuitsCompileCache } from "src/cache/CircuitsCompileCache.js";
+import { CircomFilesParser } from "../../../../src/core/resolve/parser/CircomFilesParser.js";
+import { getNormalizedFullPath } from "../../../../src/utils/path-utils.js";
+import { CIRCUITS_COMPILE_CACHE_FILENAME } from "../../../../src/constants.js";
+import { TASK_CIRCUITS_COMPILE, ZKIT_SCOPE_NAME } from "../../../../src/task-names.js";
+import { ResolvedFileData } from "../../../../src/types/core/dependencies/circom-files-resolver.js";
+import { CircomFilesVisitor } from "../../../../src/core/resolve/parser/CircomFilesVisitor.js";
+import { CircomTemplateInputsVisitor } from "../../../../src/core/resolve/parser/CircomTemplateInputsVisitor.js";
+import { CircomResolvedFile } from "../../../../src/core/resolve/CircomFilesResolver.js";
+import { BaseCacheType } from "../../../../src/types/cache/base-cache.js";
+import { createReporter } from "../../../../src/reporter/ReporterFacade.js";
+import { createCircuitsCompileCache } from "../../../../src/cache/CircuitsCompileCache.js";
 
 describe("CircomFilesParser", () => {
   describe("parse", () => {

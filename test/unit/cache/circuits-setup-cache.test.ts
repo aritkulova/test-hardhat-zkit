@@ -1,18 +1,22 @@
 import fsExtra from "fs-extra";
 
 import { expect } from "chai";
-import { CircuitsSetupCache, createCircuitsSetupCache, resetCircuitsSetupCache } from "src/cache/CircuitsSetupCache.js";
-import { CIRCUIT_SETUP_CACHE_VERSION, CIRCUITS_SETUP_CACHE_FILENAME } from "src/constants.js";
-import { SetupCacheEntry } from "src/types/cache/circuits-setup-cache.js";
+import {
+  CircuitsSetupCache,
+  createCircuitsSetupCache,
+  resetCircuitsSetupCache,
+} from "../../../src/cache/CircuitsSetupCache.js";
+import { CIRCUIT_SETUP_CACHE_VERSION, CIRCUITS_SETUP_CACHE_FILENAME } from "../../../src/constants.js";
+import { SetupCacheEntry } from "../../../src/types/cache/circuits-setup-cache.js";
 import { useEnvironment } from "../../helpers.js";
 import { getSetupCacheEntry } from "../../utils.js";
-import { getNormalizedFullPath } from "src/utils/path-utils.js";
-import { TASK_CIRCUITS_MAKE, ZKIT_SCOPE_NAME } from "src/task-names.js";
+import { getNormalizedFullPath } from "../../../src/utils/path-utils.js";
+import { TASK_CIRCUITS_MAKE, ZKIT_SCOPE_NAME } from "../../../src/task-names.js";
 import { defaultContributionSettings } from "../../constants.js";
 
-import { getFileHash } from "src/utils/utils.js";
-import { SetupContributionSettings } from "src/types/core/setup/setup-processor.js";
-import { CircuitArtifact } from "src/types/artifacts/circuit-artifacts.js";
+import { getFileHash } from "../../../src/utils/utils.js";
+import { SetupContributionSettings } from "../../../src/types/core/setup/setup-processor.js";
+import { CircuitArtifact } from "../../../src/types/artifacts/circuit-artifacts.js";
 
 describe("CircuitsSetupCache", () => {
   describe("createEmpty", () => {

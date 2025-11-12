@@ -9,14 +9,14 @@ import {
   BaseCircomCompilerFactory,
   CircomCompilerFactory,
   createCircomCompilerFactory,
-} from "src/core/compiler/CircomCompilerFactory.js";
-import { CircomCompilerDownloader } from "src/core/compiler/CircomCompilerDownloader.js";
-import { CompilerPlatformBinary } from "src/types/core/compiler/circom-compiler-downloader.js";
-import { BinaryCircomCompiler, WASMCircomCompiler } from "src/core/compiler/CircomCompiler.js";
-import { LATEST_SUPPORTED_CIRCOM_VERSION } from "src/constants.js";
-import { getNormalizedFullPath } from "src/utils/path-utils.js";
+} from "../../../../src/core/compiler/CircomCompilerFactory.js";
+import { CircomCompilerDownloader } from "../../../../src/core/compiler/CircomCompilerDownloader.js";
+import { CompilerPlatformBinary } from "../../../../src/types/core/compiler/circom-compiler-downloader.js";
+import { BinaryCircomCompiler, WASMCircomCompiler } from "../../../../src/core/compiler/CircomCompiler.js";
+import { LATEST_SUPPORTED_CIRCOM_VERSION } from "../../../../src/constants.js";
+import { getNormalizedFullPath } from "../../../../src/utils/path-utils.js";
 import { useEnvironment } from "../../../helpers.js";
-import { ICircomCompiler } from "src/types/core/compiler/circom-compiler.js";
+import { ICircomCompiler } from "../../../../src/types/core/compiler/circom-compiler.js";
 import { defaultCompileFlags } from "../../../constants.js";
 
 describe("CircomCompilerFactory", () => {

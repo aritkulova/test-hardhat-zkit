@@ -1,15 +1,20 @@
 import path from "path";
 import fsExtra from "fs-extra";
 import { FileNotFoundError, getAllFilesMatching, getFileTrueCase } from "@nomicfoundation/hardhat-utils/fs";
-import { HardhatError } from "@nomicfoundation/hardhat-errors";
+import { HardhatPluginError } from "@nomicfoundation/hardhat-errors";
 
 import { HardhatRuntimeEnvironment } from "hardhat/types/hre";
 import { isFullyQualifiedName } from "hardhat/utils/contract-names";
 
-import { ArtifactsFileType, ProvingSystemType } from "@solarity/zkit";
+import { ProvingSystemType } from "@solarity/zkit";
 
 import { Reporter } from "../reporter/ReporterFacade.js";
-import { ArtifactsCache, CircuitArtifact, ICircuitArtifacts } from "../types/artifacts/circuit-artifacts.js";
+import {
+  ArtifactsCache,
+  ArtifactsFileType,
+  CircuitArtifact,
+  ICircuitArtifacts,
+} from "../types/artifacts/circuit-artifacts.js";
 import { getNormalizedFullPath, replaceBackslashes } from "../utils/path-utils.js";
 import { HardhatZKitError } from "../errors.js";
 import { CIRCUIT_ARTIFACTS_SUFFIX } from "../constants.js";
@@ -66,6 +71,7 @@ export class CircuitArtifacts implements ICircuitArtifacts {
    */
   public async readCircuitArtifact(circuitNameOrFullyQualifiedName: string): Promise<CircuitArtifact> {
     const artifactPath = await this._getArtifactPath(circuitNameOrFullyQualifiedName);
+
     const fileContent = fsExtra.readFileSync(artifactPath, "utf-8");
 
     return JSON.parse(fileContent, (_key: string, value: any): any => {
@@ -89,7 +95,7 @@ export class CircuitArtifacts implements ICircuitArtifacts {
     try {
       artifactPath = await this._getArtifactPath(circuitNameOrFullyQualifiedName);
     } catch (e) {
-      if (HardhatError.isHardhatError(e)) {
+      if (HardhatPluginError.isHardhatPluginError(e)) {
         return false;
       }
 
@@ -358,8 +364,8 @@ export class CircuitArtifacts implements ICircuitArtifacts {
     switch (fileType) {
       case "wasm":
         return path.join(`${circuitTemplateName}_js`, `${circuitTemplateName}.wasm`);
-      // case "c": // todo
-      //   return path.join(`${circuitTemplateName}_cpp`, `main.cpp`);
+      case "c":
+        return path.join(`${circuitTemplateName}_cpp`, `main.cpp`);
       case "r1cs":
         return `${circuitTemplateName}.r1cs`;
       case "sym":

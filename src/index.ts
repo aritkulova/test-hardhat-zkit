@@ -56,12 +56,13 @@ const hardhatPlugin: HardhatPlugin = {
         description: "Enable the generation of 'cpp' files in the compilation artifacts directory.",
       })
       .addFlag({ name: "force", description: "Force compilation ignoring cache." })
+      .addFlag({ name: "quiet", description: "Suppress logs during the compilation process." })
       .addOption({
         name: "optimization",
         description:
           "Optimization flag for constraint simplification. Use 'O0' for no simplification, 'O1' for signal-to-signal and signal-to-constant simplification, and 'O2' for full simplification.",
-        type: ArgumentType.STRING_WITHOUT_DEFAULT,
-        defaultValue: "01", //todo
+        type: ArgumentType.STRING,
+        defaultValue: "O1",
       })
       .setAction(() => import("./tasks/compile.js"))
       .build(),
@@ -94,23 +95,25 @@ const hardhatPlugin: HardhatPlugin = {
     task([ZKIT_SCOPE_NAME, TASK_ZKIT_CLEAN], "Clean all zkit artifacts, circom generated files, keys, types, etc.")
       .setAction(() => import("./tasks/clean.js"))
       .build(),
-    // task([SUBTASK_ZKIT_GET_CIRCUIT_ZKIT])
-    //   .addOption({
-    //     name: "verifiersDir",
-    //     description: undefined,
-    //     defaultValue: undefined,
-    //     type: ArgumentType.STRING_WITHOUT_DEFAULT,
-    //   })
-    //   .addOption({ name: "provingSystem", description: undefined, defaultValue: "" })
-    //   .addOption({ name: "circuitName", description: undefined, defaultValue: "undefined", type: ArgumentType.STRING })
-    //   .setAction(() => import("./tasks/get-circuit-zkit.js"))
-    //   .build(),
+    task([ZKIT_SCOPE_NAME, SUBTASK_ZKIT_GET_CIRCUIT_ZKIT])
+      .addOption({ name: "circuitName", description: undefined, defaultValue: "undefined", type: ArgumentType.STRING })
+      .addOption({
+        name: "verifiersDir",
+        description: undefined,
+        defaultValue: undefined,
+        type: ArgumentType.STRING_WITHOUT_DEFAULT,
+      })
+      .addOption({
+        name: "provingSystem",
+        description: undefined,
+        defaultValue: undefined,
+        type: ArgumentType.STRING_WITHOUT_DEFAULT,
+      })
+
+      .setAction(() => import("./tasks/get-circuit-zkit.js"))
+      .build(),
   ],
-  npmPackage: "@solarity/hardhat-zkit",
+  npmPackage: "@tawny0wl/test-hardhat-zkit",
 } satisfies HardhatPlugin;
 
 export default hardhatPlugin;
-
-// const zkitScope = scope(ZKIT_SCOPE_NAME, "The ultimate TypeScript environment for Circom development");
-
-// extendConfig(zkitConfigExtender);

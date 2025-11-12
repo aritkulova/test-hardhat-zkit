@@ -5,7 +5,7 @@
   "compilerOptions": {
     "target": "ES2022",
     "module": "nodenext",
-      "moduleResolution":"nodenext",
+    "moduleResolution": "nodenext",
     "allowJs": true,
     "declaration": true,
     "declarationMap": true,
@@ -17,13 +17,7 @@
     "skipLibCheck": true,
     "outDir": "./dist",
     "experimentalDecorators": true,
-    "allowSyntheticDefaultImports": true,
-    "paths": {
-      "src/*": ["./src/*"],
-      "test-helpers": ["./test/helpers"]
-    },
-     "typeRoots": ["./node_modules/@types"]
-   // "typeRoots": ["./node_modules/@types", "./src/types" ]
+    "allowSyntheticDefaultImports": true
   },
   "exclude": [
     "./dist",
@@ -31,8 +25,5 @@
     "./test/**/hardhat.config.ts",
     "./publish"
   ],
-  "include": [
-    "src",
-    "test",
-  ]
+  "include": ["src", "test"]
 }

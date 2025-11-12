@@ -87,7 +87,6 @@ export class DependencyGraph {
 
     if (sourceName !== undefined) {
       if (sourceName !== file.sourceName) {
-        //todo
         throw new Error("todo");
         // throw new HardhatError(ERRORS.RESOLVER.AMBIGUOUS_SOURCE_NAMES, {
         //   sourcenames: `'${sourceName}' and '${file.sourceName}'`,

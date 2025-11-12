@@ -1,15 +1,13 @@
 import os from "os";
 import path from "path";
 import fsExtra from "fs-extra";
-import { capitalize } from "lodash";
+import { capitalize } from "lodash-es";
 import { execSync } from "child_process";
 import { expect } from "chai";
 import { before } from "mocha";
 import { stub, SinonStub } from "sinon";
 
-import { HardhatUserConfig } from "hardhat/config";
-
-import "@solarity/chai-zkit";
+import "@tawny0wl/test-chai-zkit";
 import { ProvingSystemType } from "@solarity/zkit";
 
 import { BaseCircomCompilerFactory } from "../../src/core/compiler/CircomCompilerFactory.js";
@@ -39,7 +37,6 @@ import {
   ZKIT_SCOPE_NAME,
 } from "../../src/task-names.js";
 import { HardhatConfig } from "hardhat/types/config";
-import { HardhatZKitError } from "src/errors.js";
 
 describe("ZKit tasks", async function () {
   const circuitNames = ["Multiplier2", "Multiplier3Arr"];
@@ -63,13 +60,9 @@ describe("ZKit tasks", async function () {
   function getZkitCircuitFullPaths(config: HardhatConfig): string[] {
     const circuitFullPaths: string[] = [];
 
-    if (!config.zkit || !config.zkit.compilationSettings || !config.zkit.compilationSettings.artifactsDir) {
-      throw new HardhatZKitError("artifactsDir is undefined");
-    }
-
     sourceNames.forEach((sourceName) => {
       circuitFullPaths.push(
-        getNormalizedFullPath(require("root"), `${config.zkit!.compilationSettings!.artifactsDir}/${sourceName}`),
+        getNormalizedFullPath(config.paths.root, `${config.zkit!.compilationSettings!.artifactsDir}/${sourceName}`),
       );
     });
 
@@ -77,7 +70,7 @@ describe("ZKit tasks", async function () {
   }
 
   async function checkMake(config: HardhatConfig, zkit: HardhatZKit, provingSystems: ProvingSystemType[]) {
-    const cacheFullPath: string = getNormalizedFullPath(require("root"), "cache");
+    const cacheFullPath: string = getNormalizedFullPath(config.paths.root, "cache");
 
     expect(fsExtra.readdirSync(cacheFullPath)).to.be.deep.eq([
       "circuits-compile-cache.json",
@@ -107,7 +100,7 @@ describe("ZKit tasks", async function () {
       ]);
     });
 
-    const ptauFullPath: string = getNormalizedFullPath(require("root"), "zkit/ptau");
+    const ptauFullPath: string = getNormalizedFullPath(config.paths.root, "zkit/ptau");
     expect(fsExtra.readdirSync(ptauFullPath)).to.be.deep.eq(["powers-of-tau-8.ptau"]);
 
     for (const provingSystem of provingSystems) {
@@ -149,7 +142,7 @@ describe("ZKit tasks", async function () {
       });
 
       it("should correctly compile circuits with task arguments", async function () {
-        await this.hre.tasks.getTask([ZKIT_SCOPE_NAME, TASK_GENERATE_VERIFIERS]).run({ json: true, c: true });
+        await this.hre.tasks.getTask([ZKIT_SCOPE_NAME, TASK_CIRCUITS_COMPILE]).run({ json: true, c: true });
 
         const cacheFullPath: string = getNormalizedFullPath(this.hre.config.paths.root, "cache");
 
@@ -290,7 +283,7 @@ describe("ZKit tasks", async function () {
           updateInclude(circuitFullPath, invalidImportPath);
 
           await expect(this.hre.tasks.getTask([ZKIT_SCOPE_NAME, TASK_CIRCUITS_COMPILE]).run()).to.be.rejectedWith(
-            `Invalid import ${invalidImportPath} from ${circuitPath}. Hardhat doesn't support imports with absolute paths.`,
+            `Invalid import ${invalidImportPath} from ${circuitPath}. Hardhat doesn't support imports with absolute paths`,
           );
         });
       });
@@ -331,6 +324,8 @@ describe("ZKit tasks", async function () {
         const runCompilationAndGetSizes = async (optimization: "O0" | "O1" | "O2") => {
           this.hre.config.zkit.compilationSettings.optimization = optimization;
 
+          // console.log(this.hre.config.zkit.compilationSettings.optimization);
+
           await this.hre.tasks.getTask([ZKIT_SCOPE_NAME, TASK_CIRCUITS_COMPILE]).run({});
 
           expect(fsExtra.readdirSync(circuitPath)).to.deep.equal(expectedFiles);
@@ -349,6 +344,7 @@ describe("ZKit tasks", async function () {
         ({ r1csSize, constraintsSize } = await runCompilationAndGetSizes("O1"));
 
         expect(r1csSize).to.be.lt(fileSizes.r1cs);
+
         expect(constraintsSize).to.be.lt(fileSizes.constraints);
 
         fileSizes.r1cs = r1csSize;
@@ -379,6 +375,8 @@ describe("ZKit tasks", async function () {
 
         updateProvingSystems(this.hre.config.paths.config!, ["plonk"]);
         updateTypesDir(this.hre.config.paths.config!, defaultTypesDir, plonkTypesDir);
+
+        // console.log(fsExtra.readFileSync(this.hre.config.paths.config!, "utf-8"));
       });
 
       it("should correctly compile circuits with 'plonk' proving system", async function () {

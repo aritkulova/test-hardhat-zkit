@@ -24,12 +24,12 @@ import {
   VariableContext,
   VarIdentifierContext,
   ParseTreeVisitor,
-} from "@distributedlab/circom-parser";
+} from "@tawny0wl/test-circom-parser";
 
 import { CircuitResolutionError, ErrorType, IdentifierObject, InputData } from "../../../types/core/index.js";
 
 /**
- * Visitor class for the {@link https://www.npmjs.com/package/@distributedlab/circom-parser | @distributedlab/circom-parser} package.
+ * Visitor class for the {@link https://www.npmjs.com/package/@tawny0wl/test-circom-parser | @tawny0wl/test-circom-parser} package.
  *
  * The `CircomTemplateInputsVisitor` is designed to traverse the abstract
  * syntax tree (AST) of Circom templates. Its primary role is to

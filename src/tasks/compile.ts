@@ -25,7 +25,7 @@ const compileAction: NewTaskActionFunction<CompileTaskConfig> = async (taskArgs,
   await createCircuitsCompileCache(circuitsCompileCacheFullPath);
 
   const compilationFileResolver: CompilationFilesResolver = new CompilationFilesResolver(
-    (absolutePath: string) => fs.readFileSync(absolutePath).toString(), // todo to check
+    (absolutePath: string) => fs.readFileSync(absolutePath).toString(),
     hre.zkit.circuitArtifacts,
     hre.config,
   );

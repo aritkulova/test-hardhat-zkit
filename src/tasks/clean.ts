@@ -5,7 +5,7 @@ import { NewTaskActionFunction } from "hardhat/types/tasks";
 import { CIRCUITS_COMPILE_CACHE_FILENAME, CIRCUITS_SETUP_CACHE_FILENAME } from "../constants.js";
 import { getNormalizedFullPath } from "../utils/path-utils.js";
 
-const cleanAction: NewTaskActionFunction<any> = async (taskArgs, hre) => {
+const cleanAction: NewTaskActionFunction<any> = async (_, hre) => {
   const circuitsCompileCacheFullPath: string = getNormalizedFullPath(
     hre.config.paths.cache,
     CIRCUITS_COMPILE_CACHE_FILENAME,

@@ -1,7 +1,7 @@
 const isTypedArray = require("is-typed-array");
 const path = require("path-browserify");
 
-const { WASI, WASIExitError, WASIKillError } = require("./wasi");
+const { WASI, WASIExitError, WASIKillError } = require("./wasi.cjs");
 
 const baseNow = Math.floor((Date.now() - performance.now()) * 1e-3);
 

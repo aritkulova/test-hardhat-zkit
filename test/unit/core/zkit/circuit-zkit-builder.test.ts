@@ -2,7 +2,7 @@ import { expect } from "chai";
 
 import { CircuitZKit } from "@solarity/zkit";
 import { useEnvironment } from "../../../helpers.js";
-import { TASK_CIRCUITS_COMPILE, ZKIT_SCOPE_NAME } from "src/task-names.js";
+import { TASK_CIRCUITS_COMPILE, ZKIT_SCOPE_NAME } from "../../../../src/task-names.js";
 import { updateProvingSystems, updateTypesDir } from "../../../utils.js";
 
 describe("CircuitZKitBuilder", () => {

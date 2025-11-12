@@ -7,14 +7,14 @@ import { HardhatRuntimeEnvironment } from "hardhat/types/hre";
 import { getAllFilesMatching } from "@nomicfoundation/hardhat-utils/fs";
 
 import { CompilationFilesResolverMock } from "./mock/CompilationFilesResolverMock.js";
-import { CircomFilesResolver, CircomResolvedFile } from "src/core/resolve/CircomFilesResolver.js";
-import { DependencyGraph } from "src/core/resolve/DependencyGraph.js";
-import { TASK_CIRCUITS_COMPILE, ZKIT_SCOPE_NAME } from "src/task-names.js";
-import { CircomFilesParser } from "src/core/resolve/parser/CircomFilesParser.js";
-import { CircomResolvedFileInfo } from "src/types/core/compile/compilation-files-resolver.js";
-import { getNormalizedFullPath } from "src/utils/path-utils.js";
-import { CircuitsCompileCache } from "src/cache/CircuitsCompileCache.js";
-import { CIRCUITS_COMPILE_CACHE_FILENAME } from "src/constants.js";
+import { CircomFilesResolver, CircomResolvedFile } from "../../../../src/core/resolve/CircomFilesResolver.js";
+import { DependencyGraph } from "../../../../src/core/resolve/DependencyGraph.js";
+import { TASK_CIRCUITS_COMPILE, ZKIT_SCOPE_NAME } from "../../../../src/task-names.js";
+import { CircomFilesParser } from "../../../../src/core/resolve/parser/CircomFilesParser.js";
+import { CircomResolvedFileInfo } from "../../../../src/types/core/compile/compilation-files-resolver.js";
+import { getNormalizedFullPath } from "../../../../src/utils/path-utils.js";
+import { CircuitsCompileCache } from "../../../../src/cache/CircuitsCompileCache.js";
+import { CIRCUITS_COMPILE_CACHE_FILENAME } from "../../../../src/constants.js";
 
 import { useEnvironment } from "../../../helpers.js";
 

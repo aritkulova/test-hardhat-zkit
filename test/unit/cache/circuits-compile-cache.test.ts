@@ -1,18 +1,21 @@
 import fsExtra from "fs-extra";
-
 import { expect } from "chai";
+
+import { useEnvironment } from "../../helpers.js";
+import { getCompileCacheEntry } from "../../utils.js";
+
 import {
   CircuitsCompileCache,
   createCircuitsCompileCache,
   resetCircuitsCompileCache,
-} from "src/cache/CircuitsCompileCache.js";
-import { CIRCUIT_COMPILE_CACHE_VERSION, CIRCUITS_COMPILE_CACHE_FILENAME } from "src/constants.js";
-import { CompileCacheEntry } from "src/types/cache/circuits-compile-cache.js";
-import { useEnvironment } from "../../helpers.js";
-import { getCompileCacheEntry } from "../../utils.js";
-import { TASK_CIRCUITS_COMPILE, TASK_CIRCUITS_MAKE, ZKIT_SCOPE_NAME } from "src/task-names.js";
-import { getNormalizedFullPath } from "src/utils/path-utils.js";
-import { getFileHash } from "src/utils/utils.js";
+} from "../../../src/cache/CircuitsCompileCache.js";
+
+import { CompileCacheEntry } from "../../../src/types/cache/circuits-compile-cache.js";
+import { getNormalizedFullPath } from "../../../src/utils/path-utils.js";
+import { getFileHash } from "../../../src/utils/utils.js";
+
+import { CIRCUIT_COMPILE_CACHE_VERSION, CIRCUITS_COMPILE_CACHE_FILENAME } from "../../../src/constants.js";
+import { TASK_CIRCUITS_COMPILE, TASK_CIRCUITS_MAKE, ZKIT_SCOPE_NAME } from "../../../src/task-names.js";
 import { defaultCompileFlags } from "../../constants.js";
 
 describe("CircuitsCompileCache", () => {

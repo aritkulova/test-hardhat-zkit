@@ -1,4 +1,4 @@
-import { ProvingSystemType } from "@solarity/zkit";
+import { ProvingSystemType } from "@solarity/zkit"; // todo
 
 export * from "./compile.js";
 export * from "./setup.js";
@@ -8,5 +8,5 @@ export * from "./generate-verifiers.js";
 export type GetCircuitZKitConfig = {
   circuitName: string;
   verifiersDir?: string;
-  provingSystem?: ProvingSystemType;
+  provingSystem?: string;
 };

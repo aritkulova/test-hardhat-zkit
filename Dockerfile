@@ -1,7 +1,7 @@
 ARG NODE_VERSION=22
 
 FROM node:${NODE_VERSION} AS base
-WORKDIR /hardhat-zkit
+WORKDIR /test-hardhat-zkit
 
 FROM base AS install
 RUN mkdir -p /temp/dev

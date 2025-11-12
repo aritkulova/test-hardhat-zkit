@@ -11,7 +11,7 @@ import {
   ExpressionHelper,
   ParseTreeVisitor,
   ParserRuleContext,
-} from "@distributedlab/circom-parser";
+} from "@tawny0wl/test-circom-parser";
 
 import {
   CircomFileData,

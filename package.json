@@ -1,9 +1,13 @@
 {
   "name": "test-hardhat-zkit",
-  "version": "0.6.0",
+  "version": "0.0.2",
   "description": "The ultimate TypeScript environment for Circom development",
   "main": "dist/src/index.js",
   "types": "dist/src/index.d.ts",
+  "exports": {
+    ".": "./dist/src/index.js"
+  },
+  "type": "module",
   "files": [
     "dist/src/",
     "src/",
@@ -29,15 +33,17 @@
     "prepare": "husky",
     "compile": "npm run prepare-tests && npm run build",
     "build": "tsc --build .",
-    "prepare-tests": "npm run compile --workspaces",
+    "prepare-tests": "npm run compile --workspaces --show-stack-traces",
     "test": "npm run test-docker",
+    "tsx-test": "node --import tsx/esm --test \"test/**/*.test.ts\"",
     "test-docker": "bash scripts/test-docker.sh",
-    "test-local": "node --enable-source-maps --import ./test/loader-bootstrap.mjs ./node_modules/mocha/bin/mocha.js --config .mocharc.json --recursive \"test/**/*.test.ts\" --timeout 100000 --exit",
+    "test-local-load": "node --loader ts-node/esm --enable-source-maps --no-deprecation --import ./test/loader-bootstrap.mjs ./node_modules/mocha/bin/mocha.js --config .mocharc.json --recursive \"test/**/*.test.ts\" --timeout 100000 --exit",
+    "test-local": "node --trace-warnings --enable-source-maps --no-deprecation --import ./test/loader-bootstrap.mjs ./node_modules/mocha/bin/mocha.js --config .mocharc.json --recursive \"test/**/*.test.ts\" --timeout 100000 --exit",
     "coverage": "npm run coverage-docker",
     "coverage-docker": "bash scripts/coverage-docker.sh",
     "coverage-local": "nyc mocha --recursive 'test/**/*.ts' --exit",
     "clean-tests": "npm run clean --workspaces",
-    "lint-fix": "prettier --write \"./**/*.ts\" && eslint \"{src,test}/**/*.{js,ts}\" --cache --fix",
+    "lint-fix": "prettier --write \"./**/*.ts\" && eslint \"{src,test}/**/*.{js,ts}\" --cache --fix && prettier --write \"*.json\"",
     "publish-to-npm": "npm run build && npm run lint-fix && npm publish ./ --access public"
   },
   "nyc": {
@@ -47,35 +53,34 @@
     ]
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "dependencies": {
-    "@distributedlab/circom-parser": "^0.2.6",
     "@nomicfoundation/hardhat-zod-utils": "3.0.0",
     "@solarity/zkit": "0.3.7",
-    "@solarity/zktype": "0.4.6",
+    "@tawny0wl/test-circom-parser": "0.0.2",
     "@wasmer/wasi": "0.12.0",
     "chalk": "4.1.2",
     "cli-progress": "3.12.0",
     "cli-table3": "0.6.5",
     "debug": "4.3.5",
     "is-typed-array": "1.1.13",
-    "lodash": "4.17.21",
+    "lodash-es": "^4.17.21",
     "ora": "5.4.1",
     "path-browserify": "1.0.1",
     "resolve": "1.22.8",
     "semver": "7.6.3",
     "snarkjs": "0.7.5",
+    "test-zktype": "^0.0.1",
     "uuid": "9.0.1",
     "zod": "3.25.76"
   },
   "peerDependencies": {
-    "hardhat": "^3.0.0"
+    "hardhat": "^3.0.7"
   },
   "devDependencies": {
-    "@nomicfoundation/hardhat-toolbox-mocha-ethers": "^3.0.0",
     "@nomicfoundation/hardhat-utils": "^3.0.3",
-    "@solarity/chai-zkit": "file:../chai-zkit",
+    "@tawny0wl/test-chai-zkit": "0.4.2",
     "@typechain/ethers-v6": "^0.5.1",
     "@types/chai": "^4.3.20",
     "@types/chai-as-promised": "^8.0.2",
@@ -83,7 +88,7 @@
     "@types/debug": "4.1.12",
     "@types/ejs": "^3.1.5",
     "@types/fs-extra": "^11.0.4",
-    "@types/lodash": "4.17.5",
+    "@types/lodash-es": "^4.17.12",
     "@types/mocha": "^10.0.6",
     "@types/resolve": "^1.20.6",
     "@types/sinon": "^17.0.3",
@@ -107,8 +112,8 @@
     "sinon": "^19.0.2",
     "ts-node": "^10.9.2",
     "tsconfig-paths": "^4.2.0",
+    "tsx": "^4.20.6",
     "typechain": "^8.3.2",
     "typescript": "5.3.3"
-  },
-  "type": "module"
+  }
 }

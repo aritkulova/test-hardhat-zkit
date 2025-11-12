@@ -1,6 +1,6 @@
 /* eslint-disable no-console */
 import chalk from "chalk";
-import { capitalize } from "lodash";
+import { capitalize } from "lodash-es";
 
 import { ProvingSystemType, VerifierLanguageType } from "@solarity/zkit";
 

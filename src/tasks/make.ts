@@ -6,7 +6,7 @@ import { MakeTaskConfig } from "../types/tasks/index.js";
 import { NewTaskActionFunction } from "hardhat/types/tasks";
 
 const makeAction: NewTaskActionFunction<MakeTaskConfig> = async (taskArgs, hre) => {
-  await hre.tasks.getTask([ZKIT_SCOPE_NAME, TASK_CIRCUITS_COMPILE]).run({ taskArgs });
+  await hre.tasks.getTask([ZKIT_SCOPE_NAME, TASK_CIRCUITS_COMPILE]).run({ ...taskArgs });
 
   Reporter!.reportCompilationBottomLine();
 

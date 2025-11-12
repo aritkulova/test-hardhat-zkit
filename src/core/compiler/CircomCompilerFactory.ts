@@ -183,7 +183,7 @@ export class BaseCircomCompilerFactory {
   }
 
   private _getWasmCompiler(compilerPath: string): Buffer {
-    return fsExtra.readFileSync(require.resolve(compilerPath));
+    return fsExtra.readFileSync(compilerPath);
   }
 
   private async _getCompilersDir(): Promise<string> {

@@ -1,8 +1,8 @@
 import { expect } from "chai";
 import { useEnvironment } from "../../helpers.js";
-import { ZKitConfig } from "src/types/zkit-config.js";
+import { ZKitConfig } from "../../../src/types/zkit-config.js";
 
-describe.only("config", () => {
+describe("config", () => {
   describe("loading", () => {
     useEnvironment({ fixtureProjectName: "defined-config" });
 
@@ -53,7 +53,6 @@ describe.only("config", () => {
     let loadedOptions: ZKitConfig;
 
     beforeEach("setup", async function () {
-      // extendConfig(zkitConfigExtender);
       loadedOptions = this.hre.config.zkit;
     });
 

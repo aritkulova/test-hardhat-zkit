@@ -1,7 +1,7 @@
 import { SignalType } from "@solarity/zktype";
 
 import { HardhatZKitError } from "../../errors.js";
-import { ResolvedMainComponentData, VisibilityType } from "src/types/core/index.js";
+import { ResolvedMainComponentData, VisibilityType } from "../../../src/types/core/index.js";
 
 import { CircomFilesParser } from "./parser/CircomFilesParser.js";
 import { CircomResolvedFile } from "./CircomFilesResolver.js";

@@ -1,4 +1,4 @@
-import { isEqual } from "lodash";
+import { isEqual } from "lodash-es";
 import { CompileCacheEntry } from "../types/cache/circuits-compile-cache.js";
 import { BaseCache } from "./BaseCache.js";
 import { CompileFlags } from "../types/core/compiler/circom-compiler.js";

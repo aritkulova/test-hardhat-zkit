@@ -2,7 +2,7 @@ import path from "path";
 import { expect } from "chai";
 import fsExtra from "fs-extra";
 import { useEnvironment } from "../../../helpers.js";
-import { TASK_CIRCUITS_MAKE, ZKIT_SCOPE_NAME } from "src/task-names.js";
+import { TASK_CIRCUITS_MAKE, ZKIT_SCOPE_NAME } from "../../../../src/task-names.js";
 import { HardhatRuntimeEnvironment } from "hardhat/types/hre";
 import { CircuitArtifact } from "@solarity/zktype";
 

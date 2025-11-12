@@ -12,6 +12,8 @@ artifacts
 # Compilation output
 /build-test/
 /dist
+cache
+generated-types
 
 # Coverage
 .nyc_output

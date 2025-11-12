@@ -1,10 +1,7 @@
 import config from '../hardhat.config.js';
 
-//import zkit from "../../src/index.js";
-
-
 /** @type import('hardhat/config').HardhatUserConfig */
-module.exports = {
+const defaultConfig = {
   ...config,
   zkit: {
     circuitsDir: "circuits",
@@ -26,3 +23,5 @@ module.exports = {
     typesDir: "generated-types/zkit",
   },
 };
+
+export default defaultConfig;

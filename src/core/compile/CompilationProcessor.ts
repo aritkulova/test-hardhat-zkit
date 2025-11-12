@@ -91,7 +91,7 @@ export class CompilationProcessor {
         info.constraintsNumber = await getR1CSConstraintsNumber(r1csFilePath);
       }
 
-      await terminateCurve();
+      //  await terminateCurve();
 
       await this._moveFromTempDirToArtifacts(compilationInfoArr);
       await this._emitArtifacts(compilationInfoArr);

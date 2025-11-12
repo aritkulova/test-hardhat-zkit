@@ -1,7 +1,7 @@
 /* eslint-disable no-console */
 import fs from "fs";
 import chalk from "chalk";
-import { capitalize } from "lodash";
+import { capitalize } from "lodash-es";
 
 import { BaseReporter } from "./BaseReporter.js";
 import { CircuitArtifacts } from "../../artifacts/CircuitArtifacts.js";

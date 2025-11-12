@@ -4,7 +4,7 @@ import { CircuitArtifact } from "../artifacts/circuit-artifacts.js";
 
 export type GenerateVerifiersTaskConfig = {
   verifiersDir?: string;
-  verifiersType?: string; //VerifierLanguageType;
+  verifiersType?: string; //VerifierLanguageType; todo
   noCompile: boolean;
   quiet: boolean;
   force: boolean;

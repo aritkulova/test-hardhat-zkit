@@ -1,7 +1,7 @@
 import fsExtra from "fs-extra";
 import { expect } from "chai";
 
-import { PtauDownloader } from "src/core/index.js";
+import { PtauDownloader } from "../../../../src/core/index.js";
 import { useEnvironment } from "../../../helpers.js";
 
 describe("PtauDownloader", () => {

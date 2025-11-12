@@ -41,8 +41,15 @@ export class CircuitZKitBuilder implements ICircuitZKitBuilder {
     provingSystem?: ProvingSystemType,
     verifiersDir?: string,
   ): Promise<CircuitZKit<ProvingSystemType>> {
+    console.log("passed provingSystem", provingSystem);
+
     const circuitArtifact: CircuitArtifact = await this._hre.zkit.circuitArtifacts.readCircuitArtifact(circuitName);
+
+    console.log(91);
+
     const circuitZKitConfig: CircuitZKitConfig = this._getCircuitZKitConfig(circuitArtifact, verifiersDir);
+
+    console.log(this._provingSystems, "this._provingSystems");
 
     /// If multiple proving systems are available but none is explicitly specified, throw an error
     if (this._provingSystems.length > 1 && !provingSystem) {
@@ -51,6 +58,8 @@ export class CircuitZKitBuilder implements ICircuitZKitBuilder {
       );
     }
 
+    console.log(93);
+
     // If a proving system is specified but not found in the available proving systems, throw an error
     if (provingSystem && !this._provingSystems.includes(provingSystem)) {
       throw new HardhatZKitError(
@@ -58,16 +67,23 @@ export class CircuitZKitBuilder implements ICircuitZKitBuilder {
       );
     }
 
+    console.log(94);
+
     if (this._isTSProject) {
       // If only a single proving system has been configured, undefined should be used to retrieve the zktype type
       if (this._provingSystems.length === 1 && provingSystem) {
         provingSystem = undefined;
       }
 
+      console.log(95);
+
       const module = await this._typesGenerator.getCircuitObject(circuitName, provingSystem);
+
+      console.log(96);
 
       return new module(circuitZKitConfig);
     } else {
+      console.log(97);
       // If a proving system was not explicitly provided, it will be retrieved from the config
       if (!provingSystem) {
         provingSystem = this._provingSystems[0];

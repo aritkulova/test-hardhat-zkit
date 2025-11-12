@@ -1,12 +1,12 @@
 import { isAbsolute } from "path";
 
-import { ZKitConfig, ZKitUserConfig } from "../types/zkit-config.js";
+import type { ConfigurationVariableResolver, HardhatConfig, HardhatUserConfig } from "hardhat/types/config";
 import { ConfigHooks } from "hardhat/types/hooks";
 
-import { z } from "zod";
-import { HardhatUserConfig } from "hardhat/config";
 import { HardhatUserConfigValidationError, validateUserConfigZodType } from "@nomicfoundation/hardhat-zod-utils";
-import { ConfigurationVariableResolver, HardhatConfig } from "hardhat/types/config";
+import { z } from "zod";
+
+import { ZKitConfig, ZKitUserConfig } from "../types/zkit-config.js";
 import { ProvingSystemType, VerifierLanguageType } from "@solarity/zkit";
 
 export default async (): Promise<Partial<ConfigHooks>> => ({
@@ -14,51 +14,49 @@ export default async (): Promise<Partial<ConfigHooks>> => ({
   resolveUserConfig,
 });
 
-const userConfigType = z
-  .object({
-    zkit: z
-      .object({
-        compilerVersion: z.string().optional(),
-        circuitsDir: z.string().optional(),
-        compilationSettings: z
-          .object({
-            artifactsDir: z.string().optional(),
+const userConfigType = z.object({
+  zkit: z
+    .object({
+      compilerVersion: z.string().optional(),
+      circuitsDir: z.string().optional(),
+      compilationSettings: z
+        .object({
+          artifactsDir: z.string().optional(),
 
-            onlyFiles: z.array(z.string().refine((p) => !isAbsolute(p), "Expected a relative path")).optional(),
-            skipFiles: z.array(z.string().refine((p) => !isAbsolute(p), "Expected a relative path")).optional(),
+          onlyFiles: z.array(z.string().refine((p) => !isAbsolute(p), "Expected a relative path")).optional(),
+          skipFiles: z.array(z.string().refine((p) => !isAbsolute(p), "Expected a relative path")).optional(),
 
-            c: z.boolean().optional(),
-            json: z.boolean().optional(),
-            optimization: z.string().optional(),
-          })
-          .optional(),
-        setupSettings: z
-          .object({
-            contributionSettings: z
-              .object({
-                provingSystem: z.array(z.string().optional()).optional() || z.string().optional(),
-                contributions: z.number().optional(),
-              })
-              .optional(),
-            ptauDir: z.string().optional(),
-            ptauDownload: z.boolean().optional(),
-            onlyFiles: z.array(z.string().refine((p) => !isAbsolute(p), "Expected a relative path")).optional(),
-            skipFiles: z.array(z.string().refine((p) => !isAbsolute(p), "Expected a relative path")).optional(),
-          })
-          .optional(),
-        verifiersSettings: z
-          .object({
-            verifiersDir: z.string().optional(),
-            verifiersType: z.string().optional(),
-          })
-          .optional(),
-        typesDir: z.string().optional(),
-        typesWitnessLimit: z.number().optional(),
-        quiet: z.boolean().optional(),
-      })
-      .optional(),
-  })
-  .optional();
+          c: z.boolean().optional(),
+          json: z.boolean().optional(),
+          optimization: z.string().optional(),
+        })
+        .optional(),
+      setupSettings: z
+        .object({
+          contributionSettings: z
+            .object({
+              provingSystem: z.array(z.string().optional()).optional() || z.string().optional(),
+              contributions: z.number().optional(),
+            })
+            .optional(),
+          ptauDir: z.string().optional(),
+          ptauDownload: z.boolean().optional(),
+          onlyFiles: z.array(z.string().refine((p) => !isAbsolute(p), "Expected a relative path")).optional(),
+          skipFiles: z.array(z.string().refine((p) => !isAbsolute(p), "Expected a relative path")).optional(),
+        })
+        .optional(),
+      verifiersSettings: z
+        .object({
+          verifiersDir: z.string().optional(),
+          verifiersType: z.string().optional(),
+        })
+        .optional(),
+      typesDir: z.string().optional(),
+      typesWitnessLimit: z.number().optional(),
+      quiet: z.boolean().optional(),
+    })
+    .optional(),
+});
 
 export async function validateUserConfig(userConfig: HardhatUserConfig): Promise<HardhatUserConfigValidationError[]> {
   return validateUserConfigZodType(userConfig, userConfigType);
@@ -123,7 +121,7 @@ async function resolveZkitConfig(
   const resolved: ZKitConfig = { ...defaultConfig };
 
   if (typeof zkitConfig.compilerVersion === "string") {
-    resolved.compilerVersion == (await resolveConfigurationVariable(zkitConfig.compilerVersion).get());
+    resolved.compilerVersion = await resolveConfigurationVariable(zkitConfig.compilerVersion).get();
   }
 
   if (typeof zkitConfig.circuitsDir === "string") {
@@ -157,7 +155,11 @@ async function resolveZkitConfig(
       resolved.compilationSettings.json = zkitConfig.compilationSettings.json;
     }
 
-    if (typeof zkitConfig.compilationSettings.optimization === "string") {
+    if (
+      zkitConfig.compilationSettings.optimization == "O0" ||
+      zkitConfig.compilationSettings.optimization == "O1" ||
+      zkitConfig.compilationSettings.optimization == "O2"
+    ) {
       resolved.compilationSettings.optimization = zkitConfig.compilationSettings
         .optimization as ZKitConfig["compilationSettings"]["optimization"];
     }
@@ -165,6 +167,8 @@ async function resolveZkitConfig(
 
   if (zkitConfig.setupSettings !== undefined) {
     if (zkitConfig.setupSettings.contributionSettings !== undefined) {
+      console.log(zkitConfig.setupSettings.contributionSettings.provingSystem);
+
       if (typeof zkitConfig.setupSettings.contributionSettings.provingSystem === "string") {
         resolved.setupSettings.contributionSettings.provingSystem = zkitConfig.setupSettings.contributionSettings
           .provingSystem as ProvingSystemType;

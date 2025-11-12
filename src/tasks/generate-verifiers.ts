@@ -1,16 +1,17 @@
-import { CircomValueType } from "@distributedlab/circom-parser";
+import { CircomValueType } from "@tawny0wl/test-circom-parser";
 
 import { VerifierLanguageType, ProvingSystemType } from "@solarity/zkit";
+
+import { HardhatRuntimeEnvironment } from "hardhat/types/hre";
+import { NewTaskActionFunction } from "hardhat/types/tasks";
 
 import { TASK_CIRCUITS_MAKE, ZKIT_SCOPE_NAME } from "../task-names.js";
 
 import { Reporter, createReporter } from "../reporter/index.js";
 import { getNormalizedFullPath, getUniqueProvingSystems } from "../utils/index.js";
-
 import { GenerateVerifiersTaskConfig, CircuitArtifactInfo } from "../types/tasks/index.js";
 import { CircuitArtifact } from "../types/artifacts/circuit-artifacts.js";
-import { HardhatRuntimeEnvironment } from "hardhat/types/hre";
-import { NewTaskActionFunction } from "hardhat/types/tasks";
+import { HardhatZKitError } from "../../src/errors.js";
 
 const generateVerifiersAction: NewTaskActionFunction<GenerateVerifiersTaskConfig> = async (taskArgs, hre) => {
   if (!taskArgs.noCompile) {
@@ -28,8 +29,8 @@ const generateVerifiersAction: NewTaskActionFunction<GenerateVerifiersTaskConfig
 
   const _verifiersType = taskArgs.verifiersType ?? hre.config.zkit.verifiersSettings.verifiersType;
   if (!(_verifiersType == "sol" || _verifiersType == "vy")) {
-    throw new Error(`Invalid verifier type: ${_verifiersType}`);
-  } //todo
+    throw new HardhatZKitError(`Invalid verifier type: ${_verifiersType}`);
+  } // todo
 
   const verifiersType: VerifierLanguageType = _verifiersType;
   const provingSystems: ProvingSystemType[] = getUniqueProvingSystems(

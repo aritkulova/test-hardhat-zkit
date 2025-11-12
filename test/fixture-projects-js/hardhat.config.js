@@ -1,14 +1,18 @@
-/** @type import('hardhat/config').HardhatUserConfig */
-export const plugins = [];
+import zkit from "../../src/index.js";
 
-export const solidity = {
-  version: "0.8.20",
-  settings: {
-    optimizer: {
-      enabled: true,
-      runs: 200,
+/** @type import('hardhat/config').HardhatUserConfig */
+const config = {
+  plugins: [zkit],
+  solidity: {
+    version: "0.8.20",
+    settings: {
+      optimizer: {
+        enabled: true,
+        runs: 200,
+      },
+      evmVersion: "paris",
     },
-    evmVersion: "paris",
   },
 };
 
+export default config;

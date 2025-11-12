@@ -34,8 +34,10 @@ export class CircomResolvedFile implements ICircomResolvedFile {
     libraryVersion?: string,
   ) {
     if (
-      !(libraryName === undefined && libraryVersion === undefined) ||
-      (libraryName !== undefined && libraryVersion !== undefined)
+      !(
+        (libraryName === undefined && libraryVersion === undefined) ||
+        (libraryName !== undefined && libraryVersion !== undefined)
+      )
     ) {
       throw new HardhatZKitError("Libraries should have both name and version, or neither one");
     }
